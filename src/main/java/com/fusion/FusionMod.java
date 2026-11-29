@@ -18,5 +18,6 @@ public class FusionMod {
         ModItems.TABS.register(bus);
         bus.addListener(ModEntities::onAttributes);
         MinecraftForge.EVENT_BUS.register(new FusionEvents());
+        MinecraftForge.EVENT_BUS.register(new FusionCommands());
     }
 }

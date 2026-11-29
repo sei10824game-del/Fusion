@@ -25,7 +25,8 @@ import java.util.UUID;
  * Creeper head on a zombie body, Enderman eyes. Fights like a zombie and keeps hitting while the
  * fuse burns; 1.5 s before detonation it blinks behind its victim. Charged variant hits harder and blows bigger.
  */
-public class CreeperEnderZombie extends Zombie {
+public class CreeperEnderZombie extends Zombie implements net.minecraft.world.entity.PowerableMob {
+    @Override public boolean isPowered() { return isCharged(); }
     private static final EntityDataAccessor<Integer> FUSE = SynchedEntityData.defineId(CreeperEnderZombie.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CHARGED = SynchedEntityData.defineId(CreeperEnderZombie.class, EntityDataSerializers.BOOLEAN);
     public static final int FUSE_TIME = 60;

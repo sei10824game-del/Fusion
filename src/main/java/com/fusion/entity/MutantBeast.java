@@ -52,7 +52,8 @@ import java.util.*;
  * every arm fires its own bow shots. Death: each arm splits off as a minion and revives it with 1/4 health;
  * after the last arm it implodes, then explodes and scatters bones.
  */
-public class MutantBeast extends Monster {
+public class MutantBeast extends Monster implements net.minecraft.world.entity.PowerableMob {
+    @Override public boolean isPowered() { return isCharged(); }
     // ---- attack ids ----
     public static final int NONE = 0, LEAP = 1, DEVOUR = 2, QUAKE = 3, ROAR = 4, BURST = 5, CLONES = 6, MINI = 7,
             BOMBARD = 8, GRAB = 9, MELEE = 10, TRANSFORM = 11, REVIVE = 12, DEATH = 13;
@@ -303,6 +304,9 @@ public class MutantBeast extends Monster {
     private int aliveMinions() {
         return level().getEntitiesOfClass(CreeperEnderZombie.class, getBoundingBox().inflate(48)).size();
     }
+
+    /** debug/command hook */
+    public void forceAttack(int id) { startAttack(id); }
 
     private void startAttack(int id) {
         abortAttack();
