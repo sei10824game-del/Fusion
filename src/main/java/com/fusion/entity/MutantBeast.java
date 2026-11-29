@@ -181,6 +181,7 @@ public class MutantBeast extends Monster implements net.minecraft.world.entity.P
     @Override public void stopSeenByPlayer(ServerPlayer p) { super.stopSeenByPlayer(p); bossBar.removePlayer(p); }
     @Override public boolean canBeLeashed(Player p) { return false; }
     @Override public boolean isPushable() { return false; }
+    @Override public boolean removeWhenFarAway(double d) { return false; }
     @Override public boolean causeFallDamage(float f, float m, DamageSource s) { return false; }
     @Override public boolean canChangeDimensions() { return false; }
     @Override protected float getSoundVolume() { return 2.0F; }
@@ -310,7 +311,7 @@ public class MutantBeast extends Monster implements net.minecraft.world.entity.P
 
     private void startAttack(int id) {
         abortAttack();
-        attackT = 0;
+        attackT = -1; // incremented before the first tick so t==0 is processed
         Arrays.fill(aux, 0);
         setAttack(id);
     }
