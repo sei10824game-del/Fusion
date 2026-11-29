@@ -1,0 +1,11 @@
+{
+  "itemGroup.fusion": "合体モブ",
+  "entity.fusion.mutant_beast": "ミュータントビースト",
+  "entity.fusion.creeper_ender_zombie": "クリーパーエンダーゾンビ",
+  "entity.fusion.ender_arm": "分岐したエンダーの腕",
+  "entity.fusion.beast_arrow": "ビーストの矢",
+  "entity.fusion.beast_block": "投げ飛ばされたブロック",
+  "entity.fusion.bone_shard": "骨の破片",
+  "item.fusion.mutant_beast_spawn_egg": "ミュータントビーストのスポーンエッグ",
+  "item.fusion.creeper_ender_zombie_spawn_egg": "クリーパーエンダーゾンビのスポーンエッグ"
+}
